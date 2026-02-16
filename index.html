@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOD HUB | Premium Access</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: #0f172a; overflow-x: hidden; }
+
+        /* --- মেইন অ্যাপ লিস্ট পেজ --- */
+        #mainPage {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            min-height: 100vh; padding: 15px; color: white;
+        }
+        .header { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: rgba(255,255,255,0.05); border-radius: 12px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); margin-bottom: 15px; }
+        .logo-text { font-size: 20px; font-weight: 800; color: #f1f5f9; }
+
+        /* --- সার্চ বার --- */
+        .search-container { margin-bottom: 20px; position: relative; }
+        .search-container input {
+            width: 100%; padding: 12px 15px 12px 40px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.1); color: white; outline: none; font-size: 14px;
+        }
+        .search-container i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #94a3b8; }
+        
+        .apps-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .app-card { background: #1e293b; padding: 12px; border-radius: 18px; text-align: center; border: 1px solid rgba(255,255,255,0.1); transition: 0.3s; }
+        .app-card img { width: 65px; height: 65px; border-radius: 15px; margin-bottom: 10px; border: 2px solid rgba(255,255,255,0.1); object-fit: cover; }
+        .app-title { font-size: 13px; font-weight: 700; margin-bottom: 10px; min-height: 35px; text-transform: uppercase; }
+        .card-btn { background: #8b5cf6; color: white; border: none; width: 100%; padding: 8px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+
+        /* --- উইন্টার লোডিং স্ক্রিন --- */
+        #loadingScreen { position: fixed; inset: 0; background: #0b1220; z-index: 9999; display: none; overflow: hidden; }
+        .snow { position: absolute; inset: 0; background-image: radial-gradient(1.5px 1.5px at 20% 10%, #fff, transparent), radial-gradient(1.2px 1.2px at 50% 80%, #fff, transparent); background-size: 180px 180px; animation: snowAnim 15s linear infinite; opacity: 0.5; }
+        @keyframes snowAnim { from { background-position: 0 0; } to { background-position: 0 300px; } }
+        .loader-card { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; background: rgba(255,255,255,0.06); backdrop-filter: blur(15px); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); width: 280px; }
+        .loader-img { width: 90px; height: 90px; margin: auto; border-radius: 50%; border: 2px solid #9fd3ff; background-size: cover; background-position: center; }
+        .loader-bar { width: 80%; height: 5px; background: rgba(255,255,255,0.2); border-radius: 10px; margin: 20px auto 0; overflow: hidden; }
+        .loader-bar span { display: block; height: 100%; width: 40%; background: linear-gradient(90deg, #cfe9ff, #9fd3ff); animation: barMove 2s infinite; }
+        @keyframes barMove { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+
+        /* --- লগইন পেজ --- */
+        #loginPage { position: fixed; inset: 0; background: linear-gradient(180deg, #1a2a6c 0%, #b21f1f 50%, #fdbb2d 100%); z-index: 10000; display: none; overflow-y: auto; align-items: center; justify-content: center; padding: 20px; }
+        .login-container { background: rgba(0, 0, 0, 0.9); padding: 25px; border-radius: 20px; width: 100%; max-width: 420px; border: 2.5px solid #fdbb2d; text-align: center; color: white; }
+        .status-badge { background: rgba(0, 0, 0, 0.5); border: 2px solid #10b981; padding: 12px; border-radius: 12px; margin: 15px 0; }
+        .pass-box { background: rgba(253, 187, 45, 0.05); border: 2px dashed #fdbb2d; padding: 15px; border-radius: 12px; margin-bottom: 15px; }
+        .login-form input { width: 100%; padding: 14px; border-radius: 10px; border: 1px solid #333; background: #111; color: #fff; margin-bottom: 15px; text-align: center; font-size: 18px; font-weight: bold; letter-spacing: 2px; }
+        .login-btn { background: #fdbb2d; color: #1a2a6c; border: none; width: 100%; padding: 14px; border-radius: 12px; font-size: 18px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 15px; }
+        .admin-link { display: flex; align-items: center; justify-content: center; gap: 8px; color: #fdbb2d; text-decoration: none; font-weight: bold; border: 1.5px solid #fdbb2d; padding: 12px; border-radius: 12px; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+<div id="mainPage">
+    <div class="header">
+        <div class="logo-text">MOD HUB | Premium Access</div>
+        <i class="fas fa-ellipsis-v" style="color:#94a3b8;"></i>
+    </div>
+
+    <div class="search-container">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search premium mods..." onkeyup="filterApps()">
+    </div>
+
+    <div class="apps-grid" id="appsGrid"></div>
+</div>
+
+<div id="loadingScreen">
+    <div class="snow"></div>
+    <div class="loader-card">
+        <div class="loader-img" style="background-image: url('https://firebasestorage.googleapis.com/v0/b/buzz-bazar.appspot.com/o/IMAGE%2F1000080613.jpg?alt=media&token=be8fc03f-5a61-4e83-9a3e-c50c8d6bc4de');"></div>
+        <div style="color: #eaf3ff; margin-top: 15px; font-size: 18px; font-weight: bold;">❄️ Rohit winter design ❄️</div>
+        <div style="color: #9fd3ff; font-size: 12px; margin-top: 5px;">TG: @RohitBhai056</div>
+        <div class="loader-bar"><span></span></div>
+    </div>
+</div>
+
+<div id="loginPage">
+    <div class="login-container">
+        <h1>🔮 PREDICTOR VIP HACK</h1>
+        <div class="status-badge">
+            <p style="font-size: 11px; color: #aaa;">YOUR PASSWORD STATUS</p>
+            <p style="color: #10b981; font-weight: bold; font-size: 18px; margin-top: 5px;">NEED ACTIVATION</p>
+        </div>
+        <div class="pass-box" onclick="copyMyPass()">
+            <p style="color: #fdbb2d; font-size: 13px; margin-bottom: 5px;"><i class="fas fa-key"></i> ACTIVATION PASSWORD:</p>
+            <p id="displayPass" style="font-size: 24px; font-weight: 900; letter-spacing: 4px; color: #fff;"></p>
+        </div>
+        <div class="login-form">
+            <input type="text" id="passInput" placeholder="Enter Password Here">
+            <button class="login-btn" onclick="checkMasterPass()">🚀 GO AND PLAY</button>
+        </div>
+        <a href="https://t.me/OWNER_RIYAD_69" target="_blank" class="admin-link"><i class="fas fa-phone-alt"></i> CONTACT ADMIN</a>
+    </div>
+</div>
+
+<script>
+    const myImg = "https://firebasestorage.googleapis.com/v0/b/buzz-bazar.appspot.com/o/IMAGE%2F1000080613.jpg?alt=media&token=be8fc03f-5a61-4e83-9a3e-c50c8d6bc4de";
+    
+    // নতুন ১০টি লিঙ্ক এবং পাসওয়ার্ড ডেটাবেস
+    const appList = [
+        { name: "HASAN VIP HAXK 999", link: "https://hasan-bhai-vip-panel.github.io/hasan.vip.haxk.999990/", pass: "HASAN1990" },
+        { name: "BRAND BYPASS XO", link: "http://brandbaypass.xo.je", pass: "HHH190" },
+        { name: "FX HACK PAPA", link: "https://hasan-bhai-vip-panel.github.io/Fx-hack-papa-panel/", pass: "naiii" },
+        { name: "HASAN FUCKED MOD", link: "https://hasan-bhai-vip-panel.github.io/HASAN-FUCKED/", pass: "HASAN1990" },
+        { name: "JIDAN PREMIUM", link: "https://hasan-bhai-vip-panel.github.io/Jidan-premium-panel/", pass: "1230" },
+        { name: "HASAN VIP MAXX", link: "https://hasan-bhai-vip-panel.github.io/hasan-vip-panel-maxx/", pass: "HASAN19901998" },
+        { name: "NUMBER PANEL PAPA", link: "https://hasan-bhai-vip-panel.github.io/Number-panel-papa/", pass: "naiiii" },
+        { name: "FX PAPA PANEL", link: "https://hasan-bhai-vip-panel.github.io/Fx-papa-panel-hack-panel/", pass: "naiii" },
+        { name: "HASAN VIP HAXK 190", link: "https://hasan-bhai-vip-panel.github.io/hasan.vip.haxk.190990/", pass: "DKWIN15" },
+        { name: "VABI LISA MOD", link: "https://hasan-bhai-vip-panel.github.io/Your-vabi-lisa/", pass: "LISAS190" }
+    ];
+
+    let currentApp = null;
+
+    function renderApps(data) {
+        const grid = document.getElementById('appsGrid');
+        grid.innerHTML = '';
+        data.forEach((app) => {
+            const indexInOriginal = appList.findIndex(a => a.name === app.name);
+            grid.innerHTML += `
+                <div class="app-card">
+                    <img src="${myImg}">
+                    <div class="app-title">${app.name}</div>
+                    <button class="card-btn" onclick="startLoading(${indexInOriginal})">Use This</button>
+                </div>
+            `;
+        });
+    }
+
+    function filterApps() {
+        const query = document.getElementById('searchInput').value.toLowerCase();
+        const filtered = appList.filter(app => app.name.toLowerCase().includes(query));
+        renderApps(filtered);
+    }
+
+    function startLoading(index) {
+        currentApp = appList[index];
+        document.getElementById('displayPass').innerText = currentApp.pass;
+        document.getElementById('loadingScreen').style.display = 'block';
+        setTimeout(() => {
+            document.getElementById('loadingScreen').style.display = 'none';
+            document.getElementById('loginPage').style.display = 'flex';
+        }, 3000);
+    }
+
+    function checkMasterPass() {
+        const input = document.getElementById('passInput').value;
+        if(input.trim() === currentApp.pass) {
+            window.location.href = currentApp.link;
+        } else {
+            alert("❌ Wrong Password! Correct one is: " + currentApp.pass);
+        }
+    }
+
+    function copyMyPass() {
+        navigator.clipboard.writeText(currentApp.pass);
+        alert("Password Copied: " + currentApp.pass);
+    }
+
+    renderApps(appList);
+</script>
+</body>
+</html>
